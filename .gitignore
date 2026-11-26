@@ -1,0 +1,11 @@
+# Environnements Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Base de données locale et fichiers temporaires
+db.sqlite3
+*.swp
+.DS_Store
+Thumbs.db
