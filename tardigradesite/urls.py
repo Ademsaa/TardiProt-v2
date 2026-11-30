@@ -20,6 +20,8 @@ from .settings import STATIC_DIR
 urlpatterns = [
     path('', views.index, name='index'),
     path('api/proteins/', views.proteins, name='proteins'),
+    path('api/proteins/import/', views.import_protein_data, name='import_protein_data'),
+    path('api/proteins/delete/', views.delete_protein, name='delete_protein'),
     re_path(r'^static/(?P<path>.+)$', serve, {'document_root': str(STATIC_DIR)}),
     path('rcsb/', views.get_rcsb_cif, name='rcsb_cif'),
     path('<str:name>/', views.page, name='page'),

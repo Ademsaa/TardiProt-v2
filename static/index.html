@@ -16,15 +16,15 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "/static/vendor/three/three.module.js",
-        "three/addons/": "/static/vendor/three/addons/"
+        "three": "/static/3dmodel/vendor/three/three.module.js",
+        "three/addons/": "/static/3dmodel/vendor/three/addons/"
       }
     }
   </script>
 </head>
 <body>
   <main class="studio">
-    <!-- Le canvas Three.js est injecté ici par scene.js -->
+    <!-- Le canvas Three.js est injecté ici par 3dmodel/scene.js -->
     <div id="scene" class="scene"></div>
 
     <!-- Menu latéral : chaque entrée ouvre sa page dans un nouvel onglet -->
@@ -45,12 +45,16 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z" /></svg>
         <span>Stress response</span>
       </a>
+      <a href="/modif_base/" target="_blank" rel="noopener" title="Add/Delete Protein">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z" /></svg>
+        <span>Add/Delete Protein</span>
+      </a>
     </nav>
 
     <header class="identity">
       <p class="eyebrow"><span class="dot"></span>Interactive anatomy</p>
       <h1>TardiProt <span class="badge">3D</span></h1>
-      <p class="meta"><span id="piece-count">Protein sites</span><span>·</span>Water bear</p>
+      <p class="meta"><span id="piece-count">Protein sites of Water bear</p>
     </header>
 
     <nav class="top-actions" aria-label="Panels">
@@ -91,18 +95,16 @@
 
     <p class="caption">
       <span class="caption-line"></span>
-      <span id="caption-text">Water bear · Tardigrada</span>
+      <span id="caption-text">Water bear Tardigrada</span>
       <span class="caption-line"></span>
     </p>
 
     <div class="panel dock">
       <div class="zoom-control">
-        <div class="zoom-head">
-          <label for="zoom">Zoom</label>
-          <output id="zoom-value" for="zoom">0%</output>
-        </div>
-        <input id="zoom" type="range" min="0" max="100" step="1" value="0" />
-        <div class="zoom-ends"><span>Water bear</span><span>Proteins</span></div>
+        <button type="button" id="model-toggle" class="model-toggle" role="switch" aria-checked="true" aria-labelledby="model-toggle-label" aria-describedby="model-view-status">
+          <span class="model-toggle-option">Water bear</span>
+          <span class="model-toggle-option">Proteins</span>
+        </button>
       </div>
 
       <div class="zoom-control">
@@ -154,7 +156,7 @@
     <div id="loading" class="panel overlay" role="status">
       <div>
         <strong>Preparing the tardigrade</strong>
-        <span id="loading-detail">Loading the catalogue…</span>
+        <span id="loading-detail">Loading the 3D model…</span>
       </div>
     </div>
 
