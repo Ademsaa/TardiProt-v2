@@ -29,6 +29,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
 ]
 
 ROOT_URLCONF = 'tardigradesite.urls'
@@ -38,14 +39,6 @@ TEMPLATES = []
 
 WSGI_APPLICATION = 'tardigradesite.wsgi.application'
 
-# SQLite est fourni avec Python : une simple commande « migrate » crée la base.
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
-
 LANGUAGE_CODE = 'fr-fr'
 TIME_ZONE = 'UTC'
 USE_I18N = True
@@ -54,4 +47,3 @@ USE_TZ = True
 # Les URLs des fichiers statiques commencent par /static/ (voir urls.py).
 STATIC_URL = '/static/'
 
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

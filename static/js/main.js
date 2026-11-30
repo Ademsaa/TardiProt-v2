@@ -1,17 +1,16 @@
 /**
  * Point d'entrée de l'interface.
  *
- * Rôle : relier index.html à la scène 3D (scene.js) et à l'API Django.
+ * Rôle : relier index.html à la scène 3D (3dmodel/scene.js) et à l'API Django.
  * Aucun framework : on sélectionne les éléments et on écoute leurs événements.
  */
 
-import { loadAtlas, loadGeometries } from './atlas.js';
-import { createTardigradeScene } from './scene.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { createTardigradeScene } from '../3dmodel/scene.js';
 
 const $ = (id) => document.getElementById(id);
 
 const state = {
-  atlas: null,
   proteinTimer: 0,
   proteinAbort: null,
 };
@@ -110,11 +109,20 @@ function renderProteins(results, term, errorMessage) {
     const name = document.createElement('span');
     name.textContent = protein.name;
 
+    const description = document.createElement('span');
+    description.className = 'description';
+    description.textContent = protein.description || '';
+
+    const copy = document.createElement('span');
+    copy.className = 'result-copy';
+    copy.append(name);
+    if (description.textContent) copy.append(description);
+
     const hint = document.createElement('span');
     hint.className = 'hint';
     hint.textContent = protein.uniprot_id || '';
 
-    button.append(name, hint);
+    button.append(copy, hint);
     button.addEventListener('click', () => showProtein(protein));
     container.append(button);
   }
@@ -158,8 +166,6 @@ function closeDetails() {
 }
 
 function showProtein(protein) {
-  scene?.select(null);
-
   openDetails({
     kind: 'Protein · Django database',
     title: protein.name,
@@ -192,10 +198,9 @@ function setRotate(on) {
   button.textContent = on ? '⏸' : '⟳';
 }
 
-function updateZoom(value) {
-  $('zoom-value').textContent = `${value}%`;
-  $('caption-text').textContent = value >= 50 ? 'Protein layer' : 'Water bear · Tardigrada';
-  scene?.setZoom(value / 100);
+function setTardigradeVisible(visible) {
+  $('model-toggle').setAttribute('aria-checked', String(visible));
+  scene?.setTardigradeVisible(visible);
 }
 
 /** Unité affichée à droite de chaque curseur du dock. */
@@ -207,8 +212,7 @@ function updateSliderOutput(inputId, outputId) {
 }
 
 function resetStudio() {
-  $('zoom').value = '0';
-  updateZoom(0);
+  setTardigradeVisible(true);
   for (const id of ['temperature']) {
     $(id).value = '0';
     updateSliderOutput(id, `${id}-value`);
@@ -229,7 +233,9 @@ $('search-close').addEventListener('click', closeSearch);
 
 $('protein-search').addEventListener('input', (event) => scheduleProteinSearch(event.target.value));
 
-$('zoom').addEventListener('input', (event) => updateZoom(Number(event.target.value)));
+$('model-toggle').addEventListener('click', () => {
+  setTardigradeVisible($('model-toggle').getAttribute('aria-checked') !== 'true');
+});
 for (const id of ['temperature', 'hydration']) {
   $(id).addEventListener('input', () => updateSliderOutput(id, `${id}-value`));
 }
@@ -275,14 +281,10 @@ document.addEventListener('keydown', (event) => {
 
 async function boot() {
   try {
-    const atlas = await loadAtlas();
-    state.atlas = atlas;
-
-    $('piece-count').textContent = `Protein sites `;
-    $('loading-detail').textContent = 'Loading the geometry…';
-
-    const geometries = await loadGeometries(atlas);
-    scene?.setPieces(atlas, geometries);
+    if (!scene) return;
+    $('loading-detail').textContent = 'Loading the 3D model…';
+    const gltf = await new GLTFLoader().loadAsync('/static/3dmodel/water_bear.glb');
+    scene.setModel(gltf.scene);
 
     $('loading').hidden = true;
   } catch (error) {

@@ -177,17 +177,19 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
   min-height: 42px;
-  padding: 0 12px;
+  padding: 9px 12px;
   border-top: 1px solid #1825360d;
   font-size: 13px;
   text-align: left;
 }
 .results > button:first-child { border-top: 0; }
 .results button:hover { background: #f4f7f8; }
-.results .hint { font-size: 11px; color: #7c8793; }
+.results .result-copy { display: grid; min-width: 0; gap: 4px; }
+.results .description { font-size: 11px; font-weight: 400; line-height: 1.4; color: #737d89; }
+.results .hint { flex: none; font-size: 11px; color: #7c8793; }
 .note { margin-top: 8px; font-size: 11px; color: #8a949e; }
 
 /* --- contrôles caméra --------------------------------------------------- */
@@ -245,6 +247,34 @@ kbd {
   background: #edf1f3;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
+}
+.model-toggle {
+  display: flex;
+  width: min(100%, 180px);
+  margin-inline: auto;
+  min-height: 36px;
+  padding: 3px;
+  border-radius: 8px;
+  background: #edf1f3;
+  color: #3c4956;
+  font-size: 11px;
+  font-weight: 600;
+}
+.model-toggle-option {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+.model-toggle[aria-checked='true'] .model-toggle-option:first-child,
+.model-toggle[aria-checked='false'] .model-toggle-option:last-child {
+  background: var(--accent);
+  color: #fff;
+}
+.model-toggle:hover { opacity: 0.85; }
+@media (min-width: 768px) {
+  .dock .model-toggle { transform: translateY(-5px); }
 }
 input[type='range'] { width: 100%; height: 16px; margin: 0; accent-color: var(--accent); }
 .zoom-ends { display: flex; justify-content: space-between; font-size: 9px; color: #8a949e; }
