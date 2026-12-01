@@ -125,15 +125,17 @@ body {
 
 .protein-layout {
     flex: 1;
-    min-height: 360px;
+    min-height: 0;
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    grid-template-rows: minmax(0, 1fr);
     gap: 20px;
     align-items: stretch;
 
     /* Espace réservé au menu latéral */
-    padding: 0 24px 22px 190px;
+    padding: 0 24px 22px 225px;
 }
+
 /* ==========================================================================
    VIEWER MOL*
 ========================================================================== */
@@ -165,8 +167,10 @@ body {
 
 #table {
     align-self: start;
+    max-height: 100%;
+    box-sizing: border-box;
 
-    padding: 22px 24px;
+    padding: 16px 20px;
 
     border: 1px solid var(--line);
     border-radius: 14px;
@@ -179,7 +183,7 @@ body {
 }
 
 #table h2 {
-    margin: 0 0 14px;
+    margin: 0 0 10px;
 
     font-size: 11px;
     font-weight: 600;
@@ -195,31 +199,14 @@ body {
 
 .info-table th,
 .info-table td {
-    padding: 11px 0;
+    padding: 8px 0;
 
     border-bottom: 1px solid var(--line);
 
     text-align: left;
     vertical-align: top;
 
-    font-size: 14px;
-}
-
-.info-table tr:last-child th,
-.info-table tr:last-child td {
-    border-bottom: none;
-}
-
-.info-table th {
-    width: 38%;
-    padding-right: 12px;
-
-    font-weight: 500;
-    color: var(--muted);
-}
-
-.info-table td {
-    font-weight: 500;
+    font-size: 13.5px;
 }
 
 

@@ -46,6 +46,10 @@
             </svg>
             <span>Stress response</span>
         </a>
+    <a href="/modif_base/" target="_blank" rel="noopener" title="Add/Delete Protein">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z" /></svg>
+        <span>Add/Delete Protein</span>
+      </a>
 
     </nav>
 
@@ -72,15 +76,16 @@
                 id="prot"
                 name="id"
                 placeholder="Search a structure (ex: 4R5J)..."
-                maxlength="4"
                 required
                 autocomplete="off"
             >
+        <div id="search-results" class="search-results"></div>
 
         </form>
 
     </section>
 
+        <div id="message"></div>
 
     <!-- VIEWER + INFORMATIONS -->
     <div class="protein-layout">
@@ -112,7 +117,26 @@
                     <th>Weight</th>
                     <td id="info-weight">—</td>
                 </tr>
-
+                <tr>
+                    <th>Structure type</th>
+                    <td id="info-structure-type">—</td>
+                </tr>
+                <tr>
+                    <th>Disorder level</th>
+                    <td id="info-disorder-level">—</td>
+                </tr>  
+                  <tr>
+                    <th>Localization</th>
+                    <td id="info-localization">—</td>
+                </tr>        
+                   <tr>
+                    <th>Active conditions</th>
+                    <td id="info-active-conditions">—</td>
+                </tr>               
+                <tr>
+                    <th>Description</th>
+                    <td id="info-description">—</td>
+                </tr>
             </table>
 
         </aside>
