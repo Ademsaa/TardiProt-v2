@@ -192,6 +192,167 @@ kbd {
 .results .hint { flex: none; font-size: 11px; color: #7c8793; }
 .note { margin-top: 8px; font-size: 11px; color: #8a949e; }
 
+/* --- carrousel des familles (cover flow) -------------------------------- */
+.family-carousel {
+  --cover-w: clamp(160px, 18vw, 250px);
+  --cover-h: calc(var(--cover-w) * 1.33);
+  --step: calc(var(--cover-w) * 0.68);
+  --step2: calc(var(--cover-w) * 1.2);
+  --step3: calc(var(--cover-w) * 1.65);
+  position: absolute;
+  bottom: 172px;
+  left: 50%;
+  z-index: 22;
+  width: min(1040px, calc(100vw - 40px));
+  height: var(--cover-h);
+  transform: translateX(-50%);
+  perspective: 1100px;
+}
+.family-carousel-track { position: relative; width: 100%; height: 100%; }
+.family-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.family-cover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--cover-w);
+  height: var(--cover-h);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(165deg, #ffffff 55%, #eaf1f1);
+  box-shadow: 0 22px 56px #24334424;
+  overflow: hidden;
+  text-align: left;
+  transform: translate(-50%, -50%);
+  transition: transform 0.45s cubic-bezier(0.2, 0.75, 0.2, 1), opacity 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
+}
+.family-cover[data-offset='-1'] {
+  z-index: 3;
+  transform: translate(calc(-50% - var(--step)), -50%) rotateY(34deg) scale(0.88);
+}
+.family-cover[data-offset='1'] {
+  z-index: 3;
+  transform: translate(calc(-50% + var(--step)), -50%) rotateY(-34deg) scale(0.88);
+}
+.family-cover[data-offset='-2'] {
+  z-index: 2;
+  transform: translate(calc(-50% - var(--step2)), -50%) rotateY(46deg) scale(0.76);
+}
+.family-cover[data-offset='2'] {
+  z-index: 2;
+  transform: translate(calc(-50% + var(--step2)), -50%) rotateY(-46deg) scale(0.76);
+}
+.family-cover[data-offset='-3'] {
+  z-index: 1;
+  transform: translate(calc(-50% - var(--step3)), -50%) rotateY(52deg) scale(0.68);
+}
+.family-cover[data-offset='3'] {
+  z-index: 1;
+  transform: translate(calc(-50% + var(--step3)), -50%) rotateY(-52deg) scale(0.68);
+}
+.family-cover[data-offset='0'] {
+  z-index: 4;
+  box-shadow: 0 30px 72px #24334430;
+}
+.family-cover:hover { box-shadow: 0 26px 64px #2433442c; }
+.family-cover[data-offset='-1']::after,
+.family-cover[data-offset='1']::after { opacity: 0.24; }
+.family-cover[data-offset='-2']::after,
+.family-cover[data-offset='2']::after { opacity: 0.44; }
+.family-cover[data-offset='-3']::after,
+.family-cover[data-offset='3']::after { opacity: 0.58; }
+.family-cover:hover::after { opacity: 0.16; }
+.family-cover-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: clamp(14px, 1.4vw, 20px);
+}
+.family-cover-inner::before {
+  content: '';
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--teal);
+}
+.family-cover-acronym {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.family-cover-name {
+  font-size: clamp(16px, 1.6vw, 22px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+}
+.family-cover-summary { font-size: clamp(11px, 0.95vw, 13px); line-height: 1.5; color: #4d5b68; }
+.family-cover-species { margin-top: auto; font-size: 11px; color: #8a949e; }
+.family-carousel > .note {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  margin: 0;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* --- pochette dépliée --------------------------------------------------- */
+.family-expanded {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #f3f4f4a6;
+  backdrop-filter: blur(7px);
+}
+.family-expanded-card {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: min(80dvh, 760px);
+  padding: 30px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 34px 90px #24334438;
+  animation: family-expanded-in 0.28s ease;
+}
+@keyframes family-expanded-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+}
+.family-expanded-card h2 { margin-top: 8px; font-size: 24px; font-weight: 600; letter-spacing: -0.5px; }
+.family-expanded-card .family-expanded-description { margin-top: 10px; font-size: 14px; line-height: 1.6; color: #4d5b68; }
+.family-expanded-card .meta-grid { margin-top: 18px; }
+.family-expanded-card .detail-sections { margin-top: 20px; }
+.family-expanded-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12px;
+  color: #4d5b68;
+  background: #fff;
+}
+.family-expanded-close:hover { background: #18253608; }
+
 /* --- contrôles caméra --------------------------------------------------- */
 .view-controls {
   position: absolute;
@@ -331,6 +492,12 @@ input[type='range'] { width: 100%; height: 16px; margin: 0; accent-color: var(--
 .meta-grid dd { margin: 2px 0 0; font-size: 13px; }
 .source-link { font-size: 12px; color: #537a89; text-decoration: none; }
 .source-link:hover { text-decoration: underline; }
+.detail-sections { display: grid; gap: 14px; }
+.detail-section { display: grid; gap: 4px; }
+.detail-section h3 { margin-top: 0; }
+.detail-section ul { display: grid; gap: 6px; margin: 0; padding-left: 15px; }
+.detail-section li { font-size: 12.5px; line-height: 1.55; color: #4d5b68; }
+.detail-section strong { font-weight: 600; color: #182536; }
 .sheet-close {
   align-self: flex-start;
   margin-top: auto;
@@ -411,6 +578,24 @@ input[type='range'] { width: 100%; height: 16px; margin: 0; accent-color: var(--
 
   .search-panel { top: 84px; right: 12px; left: 12px; width: auto; }
   .results { max-height: min(320px, 40dvh); }
+
+  .family-carousel {
+    --cover-w: 150px;
+    --step: 62px;
+    --step2: 118px;
+    --step3: 158px;
+    bottom: calc(236px + env(safe-area-inset-bottom));
+    width: calc(100vw - 24px);
+  }
+  .family-cover { border-radius: 12px; }
+  .family-cover-inner { gap: 6px; padding: 13px; }
+  .family-cover-name { font-size: 15px; }
+  .family-cover-summary { font-size: 11px; }
+  .family-cover-species { font-size: 10px; }
+
+  .family-expanded { padding: 14px; }
+  .family-expanded-card { padding: 22px; }
+  .family-expanded-card h2 { font-size: 20px; }
 
   .sheet {
     top: auto;

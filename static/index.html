@@ -46,15 +46,19 @@
         <span>Stress response</span>
       </a>
       <a href="/modif_base/" target="_blank" rel="noopener" title="Add/Delete Protein">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z" /></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z" /><path d="m3 13 9 5 9-5" /></svg>
         <span>Add/Delete Protein</span>
+      </a>
+      <a href="/modif_family/" target="_blank" rel="noopener" title="Add/Delete Family (new tab)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z" /><path d="m3 13 9 5 9-5" /></svg>
+        <span>Add/Delete Family</span>
       </a>
     </nav>
 
     <header class="identity">
       <p class="eyebrow"><span class="dot"></span>Interactive anatomy</p>
       <h1>TardiProt <span class="badge">3D</span></h1>
-      <p class="meta"><span id="piece-count">Protein sites of Water bear</p>
+      <p class="meta"><span id="piece-count">Protein sites of Water bear</span></p>
     </header>
 
     <nav class="top-actions" aria-label="Panels">
@@ -63,13 +67,23 @@
         <span>Find a protein</span>
         <kbd>/</kbd>
       </button>
+      <button id="family-toggle" type="button">
+        <span>Tardigrade family</span>
+      </button>
       <button id="about-toggle" type="button" class="icon" aria-label="About this atlas">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
       </button>
     </nav>
 
     
-    <!-- Recherche : uniquement les protéines servies par Django -->
+    <!--
+      Recherche de protéines. index.html ne lit pas proteins_data.json directement :
+      1. main.js écoute la saisie dans #protein-search ;
+      2. il appelle GET /api/proteins/?q=… (route `proteins` dans tardigradesite/views.py) ;
+      3. views.py lit static/data/proteins_data.json (read_proteins), filtre sur name,
+         uniprot_id et description, trie par nom et renvoie au plus MAX_RESULTS entrées ;
+      4. main.js affiche les résultats dans #protein-results ; un clic ouvre la fiche #details.
+    -->
     <section id="search-panel" class="panel search-panel" hidden aria-label="Protein search">
       <div class="panel-head">
         <h2>Find a protein</h2>
@@ -82,6 +96,28 @@
         <p id="proteins-note" class="note">Type a protein name.</p>
       </div>
     </section>
+
+    <!--
+      Carrousel « cover flow » des familles : visible uniquement en vue « Proteins ».
+      La pochette survolée glisse au centre ; un clic la déplie en grand format.
+      Rempli depuis GET /api/family/ par main.js.
+    -->
+    <section id="family-deck" class="family-carousel" hidden aria-label="Protein families">
+      <div id="family-deck-cards" class="family-carousel-track"></div>
+      <p id="family-deck-note" class="note">Loading families…</p>
+    </section>
+
+    <!-- Pochette dépliée : la scène 3D reste visible derrière, la carte se lit en grand. -->
+    <div id="family-expanded" class="family-expanded" hidden>
+      <article class="family-expanded-card" role="dialog" aria-modal="true" aria-labelledby="family-expanded-title">
+        <button type="button" id="family-expanded-close" class="family-expanded-close">Close</button>
+        <p class="eyebrow">Protein family</p>
+        <h2 id="family-expanded-title"></h2>
+        <p id="family-expanded-description" class="family-expanded-description"></p>
+        <dl id="family-expanded-meta" class="meta-grid"></dl>
+        <div id="family-expanded-body" class="detail-sections"></div>
+      </article>
+    </div>
 
     <nav class="panel view-controls" aria-label="Camera controls">
       <button type="button" data-view="three-quarter" class="active" aria-pressed="true" title="Three-quarter view">¾</button>
@@ -131,12 +167,17 @@
 
     <p class="footer">Drag to orbit · Scroll to zoom</p>
 
-    <!-- Fiche d'une pièce ou d'une protéine -->
+    <!--
+      Fiche d'une pièce ou d'une protéine, remplie par main.js (openDetails / showProtein)
+      avec les champs de l'API Django (name, description, uniprot_id, molecular_weight_kda).
+    -->
     <aside id="details" class="panel sheet" hidden aria-label="Details">
       <p class="eyebrow" id="detail-kind">Protein</p>
       <h2 id="detail-title"></h2>
       <p id="detail-description"></p>
       <dl id="detail-meta" class="meta-grid"></dl>
+      <!-- Sections détaillées (caractéristiques, mécanisme, applications) -->
+      <div id="detail-sections" class="detail-sections"></div>
       <a id="detail-link" class="source-link" target="_blank" rel="noreferrer" hidden></a>
       <button type="button" id="detail-close" class="sheet-close">Close</button>
     </aside>

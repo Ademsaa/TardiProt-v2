@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f3f4f4" />
+  <meta name="description" content="Add or delete a protein family in the tardigrade database." />
+  <title>Add/Delete Family · TardiProt</title>
+  <link rel="icon" href="/static/favicon.svg" />
+  <!-- Base commune aux pages secondaires (typographie, en-tête, .card) et styles du formulaire -->
+  <link rel="stylesheet" href="/static/css/pages.css" />
+</head>
+<body>
+  <header class="page-head">
+    <a class="brand" href="/">TardiProt <span class="badge">3D</span></a>
+    <a class="back" href="/explore_proteins/">Open the protein list</a>
+  </header>
+
+  <main class="page manage-page">
+    <p class="eyebrow">Database</p>
+    <h1>Add / Delete Family</h1>
+
+    <div class="manage">
+      <!-- AJOUT : champs enregistrés dans family_protein.json -->
+      <form class="card form" id="add-form">
+        <div class="card-head">
+          <h2>Add a family</h2>
+        </div>
+
+        <label class="field">
+          <span>Acronym</span>
+          <input type="text" name="acronym" required autocomplete="off" placeholder="e.g. CAHS" />
+        </label>
+
+        <label class="field">
+          <span>Full name</span>
+          <input type="text" name="full_name" autocomplete="off" placeholder="e.g. Cytoplasmic Abundant Heat Soluble" />
+        </label>
+
+        <label class="field">
+          <span>Source organism</span>
+          <input type="text" name="source_organism" autocomplete="off" placeholder="e.g. Tardigrades" />
+        </label>
+
+        <label class="field">
+          <span>Studied species (one per line)</span>
+          <textarea name="studied_species" rows="2" placeholder="Hypsibius exemplaris&#10;Ramazzottius varieornatus"></textarea>
+        </label>
+
+        <label class="field">
+          <span>Main function</span>
+          <textarea name="main_function" rows="3" placeholder="Survival of severe desiccation (anhydrobiosis)"></textarea>
+        </label>
+
+        <div class="card-head family-subhead">
+          <h2>Characteristics</h2>
+          <button type="button" class="repeat-add" data-add="characteristics">Add characteristic</button>
+        </div>
+
+        <!-- Les lignes sont créées par modif_family.js : une famille peut en avoir plusieurs. -->
+        <div class="repeat-list" id="characteristics-list"></div>
+
+        <div class="card-head family-subhead">
+          <h2>Mechanism</h2>
+        </div>
+
+        <label class="field">
+          <span>Process</span>
+          <textarea name="mechanism_process" rows="2" placeholder="Reversible formation of a fibrous hydrogel upon water loss"></textarea>
+        </label>
+
+        <label class="field">
+          <span>Example proteins (one per line)</span>
+          <textarea name="example_proteins" rows="2" placeholder="CAHS-8&#10;CAHS D"></textarea>
+        </label>
+
+        <label class="field">
+          <span>Protection mode</span>
+          <textarea name="protection_mode" rows="3" placeholder="How the family protects biomolecules and cells."></textarea>
+        </label>
+
+        <label class="field">
+          <span>Reversibility</span>
+          <textarea name="reversibility" rows="2" placeholder="What happens upon rehydration."></textarea>
+        </label>
+
+        <div class="card-head family-subhead">
+          <h2>Applications</h2>
+          <button type="button" class="repeat-add" data-add="applications">Add application</button>
+        </div>
+
+        <!-- Les lignes sont créées par modif_family.js : une famille peut en avoir plusieurs. -->
+        <div class="repeat-list" id="applications-list"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="add-button">Add family</button>
+          <p class="status" id="form-status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <!-- SUPPRESSION : la liste est remplie par modif_family.js depuis l'API -->
+      <section class="card delete-card" aria-labelledby="delete-title">
+        <div class="card-head">
+          <h2 id="delete-title">Delete a family</h2>
+        </div>
+        <input type="search" class="list-search" id="family-search" placeholder="Find your family" aria-label="Search families" autocomplete="off" />
+        <div class="list-scroll">
+          <ul class="delete-list" id="family-list"></ul>
+        </div>
+        <p class="status" id="list-status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/js/modif_family.js"></script>
+</body>
+</html>

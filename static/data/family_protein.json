@@ -1,0 +1,159 @@
+[
+  {
+    "protein_family": {
+      "acronym": "CAHS",
+      "full_name": "Cytoplasmic Abundant Heat Soluble",
+      "source_organism": "Tardigrades",
+      "studied_species": [
+        "Hypsibius exemplaris",
+        "Ramazzottius varieornatus"
+      ],
+      "main_function": "Survival of severe desiccation (anhydrobiosis)",
+      "characteristics": [
+        {
+          "property": "Intrinsically disordered proteins (IDPs)",
+          "description": "No fixed 3D structure in solution, giving them high molecular flexibility."
+        },
+        {
+          "property": "Thermosoluble",
+          "description": "Remain soluble even after exposure to heat."
+        },
+        {
+          "property": "Taxonomic specificity",
+          "description": "Found only in tardigrades."
+        }
+      ],
+      "mechanism": {
+        "process": "Reversible formation of a fibrous hydrogel upon water loss",
+        "example_proteins": [
+          "CAHS-8",
+          "CAHS D"
+        ],
+        "protection_mode": "Physical encapsulation and stabilization of biomolecules and cellular structures rather than simple water retention.",
+        "reversibility": "Disassembly of the fibrous network upon rehydration, with a return to normal cell function."
+      },
+      "applications": [
+        {
+          "field": "Biotechnology and preservation",
+          "goal": "Dry-stabilize sensitive biological molecules without refrigeration (e.g. therapeutic proteins, coagulation factor VIII) or improve cell resistance to freezing."
+        },
+        {
+          "field": "Cell engineering",
+          "goal": "Heterologous expression in yeasts or human cells to increase tolerance to osmotic stress and desiccation."
+        }
+      ]
+    }
+  },
+  {
+    "acronym": "Dsup",
+    "full_name": "Damage Suppressor",
+    "source_organism": "Tardigrades (group-specific)",
+    "studied_species": [
+      "Ramazzottius varieornatus",
+      "Hypsibius exemplaris"
+    ],
+    "main_function": "Protection of DNA against ionizing radiation (X-rays) and oxidative stress",
+    "characteristics": [
+      {
+        "property": "Intrinsically disordered nuclear protein (IDP)",
+        "description": "A basic protein rich in alanine and glycine that interacts directly with chromatin and nucleosomes."
+      },
+      {
+        "property": "Taxonomic specificity",
+        "description": "Unique to tardigrades, with no known homolog in other organisms."
+      }
+    ],
+    "mechanism": {
+      "process": "Multivalent binding to DNA and nucleosomes, forming a physical shield around chromatin",
+      "example_proteins": [
+        "RvDsup"
+      ],
+      "protection_mode": "Reduces single- and double-strand breaks induced by radiation and hydroxyl radicals while modulating the antioxidant response.",
+      "reversibility": "Dynamic interaction with chromatin that is compatible with cell survival and division."
+    },
+    "applications": [
+      {
+        "field": "Medical and space radioprotection",
+        "goal": "Protect healthy cells during radiotherapy or against cosmic radiation."
+      },
+      {
+        "field": "Cell engineering and longevity",
+        "goal": "Expression in human cells, yeasts or C. elegans to reduce oxidative DNA damage and increase stress resistance."
+      }
+    ]
+  },
+  {
+    "acronym": "SAHS",
+    "full_name": "Secretory Abundant Heat Soluble",
+    "source_organism": "Tardigrades (group-specific)",
+    "studied_species": [
+      "Ramazzottius varieornatus",
+      "Hypsibius exemplaris"
+    ],
+    "main_function": "Protection of extracellular and secretory compartments during desiccation (anhydrobiosis)",
+    "characteristics": [
+      {
+        "property": "Secreted, thermosoluble proteins",
+        "description": "They carry a secretion signal and remain soluble after heat exposure."
+      },
+      {
+        "property": "Beta-barrel structure",
+        "description": "Structurally related to fatty acid-binding proteins (FABPs), with a flexible internal cavity."
+      }
+    ],
+    "mechanism": {
+      "process": "Stabilization of membranes and extracellular structures in the absence of water",
+      "example_proteins": [
+        "RvSAHS1",
+        "SAHS-1"
+      ],
+      "protection_mode": "Act as an extracellular molecular shield and prevent lipid membrane fusion during desiccation.",
+      "reversibility": "Reversible structural transition upon water loss and return."
+    },
+    "applications": [
+      {
+        "field": "Biotechnology and microbiology",
+        "goal": "Improve desiccation tolerance in bacteria of interest (e.g. Rhizobium tropici, E. coli) or stabilize liposomes."
+      }
+    ]
+  },
+  {
+    "acronym": "LEA",
+    "full_name": "Late Embryogenesis Abundant",
+    "source_organism": "Conserved (plants, nematodes, rotifers, bacteria and tardigrades)",
+    "studied_species": [
+      "Ramazzottius varieornatus",
+      "Hypsibius exemplaris"
+    ],
+    "main_function": "Prevention of protein aggregation and membrane stabilization under water or heat stress",
+    "characteristics": [
+      {
+        "property": "Conserved intrinsically disordered proteins (IDPs)",
+        "description": "Highly hydrophilic and thermosoluble; in tardigrades they belong mainly to group 3 and localize notably to the cytosol and mitochondria."
+      },
+      {
+        "property": "Stress-induced folding",
+        "description": "Disordered in aqueous solution, they adopt an alpha-helical structure upon desiccation."
+      }
+    ],
+    "mechanism": {
+      "process": "Molecular shield effect and membrane stabilization during water loss",
+      "example_proteins": [
+        "HeLEA1",
+        "RvLEAM"
+      ],
+      "protection_mode": "Prevent aggregation of denatured cellular proteins and stabilize lipid bilayers during desiccation or freezing.",
+      "reversibility": "Return to a soluble disordered state as soon as the cell is rehydrated."
+    },
+    "applications": [
+      {
+        "field": "Cryo-electron microscopy (cryo-EM)",
+        "goal": "Used as additives (e.g. RvLEAMshort) to protect fragile molecular complexes at the air-water interface during vitrification."
+      },
+      {
+        "field": "Cryopreservation and freeze-drying",
+        "goal": "Stabilization of enzymes, biomolecules and cells subjected to cold or drying."
+      }
+    ]
+  }
+]

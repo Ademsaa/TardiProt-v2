@@ -204,6 +204,7 @@ a.card:hover { border-color: #18253640; }
 .manage-page .field textarea { min-height: 92px; resize: vertical; }
 .manage-page .field input::placeholder,
 .manage-page .field textarea::placeholder { color: #9aa3ab; }
+.manage-page .family-subhead { margin: 28px 0 0; }
 .manage-page .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .manage-page .import-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
 .manage-page .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
@@ -244,6 +245,35 @@ a.card:hover { border-color: #18253640; }
 .manage-page .protein-name small { font-size: 11px; font-weight: 400; color: #7c8793; }
 .manage-page .delete-list button { flex: none; min-width: 70px; }
 .manage-page #list-status { margin-top: 10px; }
+.manage-page .repeat-list { display: grid; }
+.manage-page .repeat-row {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 0 0 10px 14px;
+  border-left: 2px solid #18253614;
+}
+.manage-page .repeat-row .form-row { align-items: start; }
+.manage-page .repeat-row .field { margin-top: 0; }
+.manage-page .manage button.repeat-add {
+  flex: none;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #537a89;
+}
+.manage-page .manage button.repeat-remove {
+  justify-self: end;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 11px;
+  color: #8a949e;
+}
+.manage-page .manage button.repeat-remove:hover:not(:disabled) {
+  background: none;
+  color: #c2554f;
+}
 
 @media (max-width: 760px) {
   .manage-page .manage { grid-template-columns: 1fr; }

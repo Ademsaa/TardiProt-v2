@@ -83,7 +83,9 @@ function renderProteins(data) {
 
   const n = data.count;
   proteinTable.hidden = n === 0;
-  exportCsvButton.disabled = exportFastaButton.disabled = n === 0;
+  const hasSequence = data.results.some(function (protein) { return protein.sequence; });
+  exportCsvButton.disabled = n === 0;
+  exportFastaButton.disabled = n === 0 || !hasSequence;
   searchStatus.textContent = n === 0
     ? "No protein found."
     : n + (n === 1 ? " protein" : " proteins");
@@ -268,7 +270,7 @@ function exportCsv() {
   downloadFile("proteins.csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
 }
 
-// FASTA : nécessite le champ `sequence` dans l'API (pas encore en base)
+// FASTA : seulement pour les protéines dont la séquence est connue
 function exportFasta() {
   const withSequence = currentResults.filter(function (protein) { return protein.sequence; });
   if (withSequence.length === 0) {
